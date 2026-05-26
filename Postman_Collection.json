@@ -1,0 +1,77 @@
+{
+  "info": {
+    "_postman_id": "bt4-sinhvien-webservice",
+    "name": "BT4 - Sinh Vien Web Service",
+    "description": "Collection để test Web Service lấy danh sách sinh viên với JSON/XML",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Test 1 - JSON Response",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/sinhvien",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["sinhvien"]
+        },
+        "description": "Lấy danh sách sinh viên dưới dạng JSON\n\nExpected:\n- Status: 200 OK\n- Content-Type: application/json\n- Body: JSON array của 5 sinh viên"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 2 - XML Response",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/sinhvien",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["sinhvien"]
+        },
+        "description": "Lấy danh sách sinh viên dưới dạng XML\n\nExpected:\n- Status: 200 OK\n- Content-Type: application/xml\n- Body: XML với <List>, <item>, <maSV>, <hoTen>, <diemTB>"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 3 - Default Response (No Accept Header)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/sinhvien",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["sinhvien"]
+        },
+        "description": "Lấy danh sách sinh viên với default response (không có Accept header)\n\nExpected:\n- Status: 200 OK\n- Content-Type: application/json (default)\n- Body: JSON array của 5 sinh viên"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
